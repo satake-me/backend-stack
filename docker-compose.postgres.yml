@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: docker.io/library/postgres:18.4-alpine3.23
+    container_name: postgres-db
+    network_mode: host
+    environment:
+      POSTGRES_PASSWORD: livoltek@2024
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql  # Recomendado para PostgreSQL 18+
+
+volumes:
+  postgres_data:
+    name: postgres_data_volume  # Nome fixo para o volume

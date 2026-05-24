@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  portainer:
+    image: docker.io/portainer/portainer-ce:2.42.0-alpine
+    container_name: portainer
+    network_mode: host
+    volumes:
+      - portainer_data:/data
+      - /run/user/1000/podman/podman.sock:/var/run/docker.sock
+
+volumes:
+  portainer_data:
+    name: portainer_data_volume  # Volume para os dados do Portainer
+
